@@ -325,6 +325,10 @@ public class ParkingLotMainThreadSafe {
             Collections.sort(availableSpots, Comparator.comparingInt(ParkingSpot::getId));
             return availableSpots;
         }
+        
+        int countAvailableSpots(VehicleType vehicleType) {
+            return getAvailableSpots(vehicleType).size();
+        }
 
         boolean ParkVehicle(Vehicle vehicle) {
             List<ParkingSpot> availableSpots = getAvailableSpots(vehicle.getType());
